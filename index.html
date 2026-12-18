@@ -895,11 +895,13 @@
     function getVoucherHeroMarkup(cat) {
       return `
         <div class="relative w-full h-full">
+          <!-- Coded SVG artwork fallback (always visible if .jpeg is missing) -->
           <div class="absolute inset-0 w-full h-full">${getVoucherThemeSVG(cat.id)}</div>
+          <!-- Category hero image (displays when uploaded alongside index.html on GitHub) -->
           <img
-            src="${cat.heroImg}"
+            src="${encodeURI(cat.heroImg)}"
             alt="${cat.titleEn} hero artwork"
-            class="relative z-10 w-full h-full object-cover object-center"
+            class="relative z-10 w-full h-full object-cover object-center transition-opacity duration-300"
             loading="lazy"
             onerror="this.style.display='none';"
           />
@@ -1116,11 +1118,6 @@
             <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-slate-100">
               ${getVoucherHeroMarkup(cat)}
               <div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-900/75 via-slate-900/15 to-transparent pointer-events-none"></div>
-              <div class="absolute top-4 left-4 z-20">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-[10px] font-extrabold uppercase tracking-widest" style="color:${cat.vibrant};">
-                  Category ${cat.id} • ${cat.tagEn}
-                </span>
-              </div>
               <div class="absolute top-4 right-4 z-20 bg-white/95 rounded-lg px-2 py-1 shadow">
                 ${getMotfLogoSVG(cat.vibrant, 68)}
               </div>
