@@ -322,7 +322,7 @@
       {
         id: '01',
         group: 'standard',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67.jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7.jpeg',
         titleEn: 'GENERAL PASS',
         titleAr: 'تذكرة الدخول العام',
         descEn: 'Normal Entry ticket – Includes 10AED at Retail Shop',
@@ -360,7 +360,7 @@
       {
         id: '02',
         group: 'standard',
-        heroImg: 'Gemini_Generated_Image_f1d1894e976de159.jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (1).jpeg',
         titleEn: 'PIONEER PASS',
         titleAr: 'تذكرة دخول الروّاد',
         descEn: 'Pioneer Pass Ticket – Priority Entry – Includes 50AED at Retail Shop',
@@ -398,7 +398,7 @@
       {
         id: '03',
         group: 'standard',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (1).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (2).jpeg',
         titleEn: 'FUTURE PASS',
         titleAr: 'تذكرة المستقبل',
         descEn: 'VIP experience with: Meet and Greet, Private Tour – Includes 100AED at Retail Shop (min. 10 PAX per booking)',
@@ -436,7 +436,7 @@
       {
         id: '04',
         group: 'evoucher',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (2).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (3).jpeg',
         titleEn: 'GENERAL PASS: E-VOUCHER',
         titleAr: 'تذكرة الدخول العام: قسيمة إلكترونية',
         descEn: 'Open dated General Pass, Voucher online booking – Includes 10AED at Retail Shop when redeemed',
@@ -474,7 +474,7 @@
       {
         id: '05',
         group: 'evoucher',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (3).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (4).jpeg',
         titleEn: 'PIONEER PASS: E-VOUCHER',
         titleAr: 'تذكرة دخول الروّاد: قسيمة إلكترونية',
         descEn: 'Open dated Pioneer Pass, Voucher online booking – Includes 50AED at Retail Shop when redeemed',
@@ -512,7 +512,7 @@
       {
         id: '06',
         group: 'invitation',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (4).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (5).jpeg',
         titleEn: 'GENERAL PASS: INVITATION',
         titleAr: 'تذكرة الدخول العام: دعوة خاصة',
         descEn: 'Open dated General Pass – Does NOT include 10AED at Retail Shop (Staff tickets, Comp entry etc.)',
@@ -550,7 +550,7 @@
       {
         id: '07',
         group: 'invitation',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (5).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (6).jpeg',
         titleEn: 'PIONEER PASS: INVITATION',
         titleAr: 'تذكرة دخول الروّاد: دعوة خاصة',
         descEn: 'Open dated Pioneer Pass – Does NOT include 50AED at Retail Shop – Management gift to Partners & Special Guests',
@@ -588,7 +588,7 @@
       {
         id: '08',
         group: 'vip',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (6).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (7).jpeg',
         titleEn: 'VIP PASS',
         titleAr: 'تذكرة كبار الشخصيات',
         descEn: 'VIP Pass: allows guest to come any date and any time (Use case: MJ, KB, MJ guests etc.)',
@@ -626,7 +626,7 @@
       {
         id: '09',
         group: 'explorer',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (7).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (8).jpeg',
         titleEn: 'GENERAL PASS: EXPLORER',
         titleAr: 'تذكرة الدخول العام: المستكشف',
         descEn: 'Normal Entry ticket – Does NOT include 10AED at Retail Shop (Children under 4, POD, Caregivers, redeemed invitation)',
@@ -664,7 +664,7 @@
       {
         id: '10',
         group: 'explorer',
-        heroImg: 'Gemini_Generated_Image_2f741e465a438a67 (8).jpeg',
+        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (9).jpeg',
         titleEn: 'PIONEER PASS: EXPLORER',
         titleAr: 'تذكرة دخول الروّاد: المستكشف',
         descEn: 'Pioneer Pass Entry Ticket – Does NOT include 50AED at Retail Shop (Redeemed from Pioneer Pass Invitation)',
@@ -807,24 +807,27 @@
      * seamlessly with the voucher card palette.
      */
     function getVoucherHeroMarkup(cat) {
+      const encodedSrc = encodeURIComponent(cat.heroImg)
+        .replace(/\(/g, '%28')
+        .replace(/\)/g, '%29');
       return `
         <div class="relative w-full h-full overflow-hidden">
           <div class="absolute inset-0 w-full h-full">${getVoucherThemeSVG(cat.id)}</div>
           <img
-            src="${encodeURI(cat.heroImg)}"
+            src="./${encodedSrc}"
             alt="${cat.titleEn} hero artwork"
-            class="relative z-10 w-full h-full object-cover object-center"
-            loading="lazy"
-            onerror="this.style.display='none';"
+            class="relative z-10 w-full h-full object-cover object-center block"
+            decoding="async"
+            onerror="if (!this.dataset.retried) { this.dataset.retried = '1'; this.src = '${cat.heroImg}'; } else { this.style.display = 'none'; }"
           />
           <!-- Soft color-harmony overlay matched to each voucher category -->
           <div
             class="pointer-events-none absolute inset-0 z-20"
-            style="background: linear-gradient(180deg, ${cat.cardBg}33 0%, ${cat.cardBg}55 100%); mix-blend-mode: color;"
+            style="background: linear-gradient(180deg, ${cat.cardBg}26 0%, ${cat.cardBg}44 100%); mix-blend-mode: color;"
           ></div>
           <div
             class="pointer-events-none absolute inset-0 z-20"
-            style="background: linear-gradient(180deg, transparent 55%, ${cat.cardBg}44 100%);"
+            style="background: linear-gradient(180deg, transparent 55%, ${cat.cardBg}33 100%);"
           ></div>
         </div>
       `;
