@@ -802,11 +802,13 @@
     }
 
     /**
-     * Renders the category hero image with safe URL encoding and SVG fallback
+     * Renders the category hero image with safe URL encoding, SVG fallback,
+     * and a soft category-matched color tint overlay so the photo harmonizes
+     * seamlessly with the voucher card palette.
      */
     function getVoucherHeroMarkup(cat) {
       return `
-        <div class="relative w-full h-full">
+        <div class="relative w-full h-full overflow-hidden">
           <div class="absolute inset-0 w-full h-full">${getVoucherThemeSVG(cat.id)}</div>
           <img
             src="${encodeURI(cat.heroImg)}"
@@ -815,6 +817,15 @@
             loading="lazy"
             onerror="this.style.display='none';"
           />
+          <!-- Soft color-harmony overlay matched to each voucher category -->
+          <div
+            class="pointer-events-none absolute inset-0 z-20"
+            style="background: linear-gradient(180deg, ${cat.cardBg}33 0%, ${cat.cardBg}55 100%); mix-blend-mode: color;"
+          ></div>
+          <div
+            class="pointer-events-none absolute inset-0 z-20"
+            style="background: linear-gradient(180deg, transparent 55%, ${cat.cardBg}44 100%);"
+          ></div>
         </div>
       `;
     }
