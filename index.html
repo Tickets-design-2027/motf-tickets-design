@@ -112,6 +112,63 @@
       transform: translateY(0) scale(1);
     }
 
+    /* Perforated Voucher Ticket Tear-Notch Divider */
+    .voucher-perforation {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+    .voucher-perforation::before,
+    .voucher-perforation::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: var(--card-bg, #f8fafc);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      box-shadow: inset 0 0 0 1.5px rgba(15, 23, 42, 0.06);
+    }
+    .voucher-perforation::before {
+      left: -11px;
+    }
+    .voucher-perforation::after {
+      right: -11px;
+    }
+    .voucher-perforation .tear-line {
+      width: 100%;
+      margin: 0 18px;
+      border-top: 2px dashed rgba(15, 23, 42, 0.18);
+    }
+    .voucher-perforation-mini {
+      position: relative;
+      height: 10px;
+      display: flex;
+      align-items: center;
+    }
+    .voucher-perforation-mini::before,
+    .voucher-perforation-mini::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: var(--card-bg, #f8fafc);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .voucher-perforation-mini::before { left: -5px; }
+    .voucher-perforation-mini::after { right: -5px; }
+    .voucher-perforation-mini .tear-line {
+      width: 100%;
+      margin: 0 8px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.2);
+    }
+
     /* Clean Single-Page PDF Export / Print Support */
     @media print {
       @page {
@@ -260,7 +317,7 @@
   </div>
 
   <script>
-    // Official 10 Categories with Exact Vibrant Palettes & Metadata
+    // Official 10 Categories matched EXACTLY to the reference sheet color palette
     const CATEGORIES = [
       {
         id: '01',
@@ -270,13 +327,14 @@
         titleAr: 'تذكرة الدخول العام',
         descEn: 'Normal Entry ticket – Includes 10AED at Retail Shop',
         descAr: 'تشمل رصيداً بقيمة 10 دراهم في متجر التجزئة',
-        vibrant: '#1d4ed8',
-        cardBg: '#dbeafe',
-        border: '#93c5fd',
-        frameGrad: 'linear-gradient(135deg, #1d4ed8 0%, #60a5fa 55%, #0284c7 100%)',
+        vibrant: '#2d68b8',
+        cardBg: '#9dc0ee',
+        border: '#7fa8e2',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #a7c7f2 0%, #9dc0ee 100%)',
         creditEn: '*INCLUDES 10 AED (INC VAT) RETAIL CREDIT',
         creditAr: 'يشمل رصيداً للتسوق بقيمة 10 دراهم شاملاً ضريبة القيمة المضافة',
-        shortBadge: '10 AED CREDIT',
+        shortBadge: '10 دراهم',
         tagEn: 'Timed Entry',
         tagAr: 'دخول محدد الوقت',
         bookingCode: 'MOTF-GP-84920',
@@ -307,13 +365,14 @@
         titleAr: 'تذكرة دخول الروّاد',
         descEn: 'Pioneer Pass Ticket – Priority Entry – Includes 50AED at Retail Shop',
         descAr: 'دخول ذو أولوية – تشمل رصيداً بقيمة 50 درهماً في متجر التجزئة',
-        vibrant: '#d97706',
-        cardBg: '#fef3c7',
-        border: '#fcd34d',
-        frameGrad: 'linear-gradient(135deg, #d97706 0%, #fbbf24 55%, #ea580c 100%)',
+        vibrant: '#b47a08',
+        cardBg: '#f6d268',
+        border: '#eac14d',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #f8d878 0%, #f6d268 100%)',
         creditEn: '*INCLUDES 50 AED (INC VAT) RETAIL CREDIT',
         creditAr: 'يشمل رصيداً للتسوق بقيمة 50 درهماً شاملاً ضريبة القيمة المضافة',
-        shortBadge: '50 AED CREDIT',
+        shortBadge: '50 درهماً',
         tagEn: 'Priority Entry',
         tagAr: 'دخول ذو أولوية',
         bookingCode: 'MOTF-PP-31048',
@@ -344,13 +403,14 @@
         titleAr: 'تذكرة المستقبل',
         descEn: 'VIP experience with: Meet and Greet, Private Tour – Includes 100AED at Retail Shop (min. 10 PAX per booking)',
         descAr: 'تجربة كبار الشخصيات: جولة خاصة واستقبال – تشمل 100 درهم في متجر التجزئة',
-        vibrant: '#0d9488',
-        cardBg: '#ccfbf1',
-        border: '#5eead4',
-        frameGrad: 'linear-gradient(135deg, #0f766e 0%, #14b8a6 55%, #06b6d4 100%)',
+        vibrant: '#0f828a',
+        cardBg: '#66c5cb',
+        border: '#4ab3ba',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #74cdd2 0%, #66c5cb 100%)',
         creditEn: '*INCLUDES 100 AED (INC VAT) RETAIL CREDIT',
         creditAr: 'يشمل رصيداً للتسوق بقيمة 100 درهم شاملاً ضريبة القيمة المضافة',
-        shortBadge: '100 AED CREDIT',
+        shortBadge: '100 درهم',
         tagEn: 'Private VIP Tour',
         tagAr: 'جولة خاصة',
         bookingCode: 'MOTF-FP-77412',
@@ -381,13 +441,14 @@
         titleAr: 'تذكرة الدخول العام: قسيمة إلكترونية',
         descEn: 'Open dated General Pass, Voucher online booking – Includes 10AED at Retail Shop when redeemed',
         descAr: 'تشمل رصيداً بقيمة 10 دراهم',
-        vibrant: '#0284c7',
-        cardBg: '#e0f2fe',
-        border: '#7dd3fc',
-        frameGrad: 'linear-gradient(135deg, #0369a1 0%, #0ea5e9 55%, #22d3ee 100%)',
+        vibrant: '#158fa0',
+        cardBg: '#8ad4df',
+        border: '#6ec4d2',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #98dbe5 0%, #8ad4df 100%)',
         creditEn: '*INCLUDES 10 AED (INC VAT) RETAIL CREDIT',
         creditAr: 'يشمل رصيداً للتسوق بقيمة 10 دراهم شاملاً ضريبة القيمة المضافة',
-        shortBadge: '10 AED ON REDEEM',
+        shortBadge: '10 دراهم',
         tagEn: 'Open Dated • Online',
         tagAr: 'مفتوحة التاريخ',
         bookingCode: 'VCH-GP-2026-881',
@@ -418,13 +479,14 @@
         titleAr: 'تذكرة دخول الروّاد: قسيمة إلكترونية',
         descEn: 'Open dated Pioneer Pass, Voucher online booking – Includes 50AED at Retail Shop when redeemed',
         descAr: 'تشمل رصيداً بقيمة 50 درهماً',
-        vibrant: '#ea580c',
-        cardBg: '#ffedd5',
-        border: '#fdba74',
-        frameGrad: 'linear-gradient(135deg, #c2410c 0%, #f97316 55%, #fbbf24 100%)',
+        vibrant: '#c7643b',
+        cardBg: '#f9ba96',
+        border: '#f0a67e',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #fcc5a5 0%, #f9ba96 100%)',
         creditEn: '*INCLUDES 50 AED (INC VAT) RETAIL CREDIT',
         creditAr: 'يشمل رصيداً للتسوق بقيمة 50 درهماً شاملاً ضريبة القيمة المضافة',
-        shortBadge: '50 AED ON REDEEM',
+        shortBadge: '50 درهماً',
         tagEn: 'Open Dated • Priority',
         tagAr: 'مفتوحة التاريخ • أولوية',
         bookingCode: 'VCH-PP-2026-445',
@@ -455,13 +517,14 @@
         titleAr: 'تذكرة الدخول العام: دعوة خاصة',
         descEn: 'Open dated General Pass – Does NOT include 10AED at Retail Shop (Staff tickets, Comp entry etc.)',
         descAr: 'دعوة خاصة – لا تشمل رصيداً للتسوق',
-        vibrant: '#4f46e5',
-        cardBg: '#e0e7ff',
-        border: '#a5b4fc',
-        frameGrad: 'linear-gradient(135deg, #3730a3 0%, #6366f1 55%, #818cf8 100%)',
+        vibrant: '#4f55a6',
+        cardBg: '#9fa3e3',
+        border: '#898ed6',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #abafea 0%, #9fa3e3 100%)',
         creditEn: 'COMPLIMENTARY INVITATION • OPEN DATED',
         creditAr: 'دعوة خاصة – لا تشمل رصيداً للتسوق',
-        shortBadge: 'INVITATION',
+        shortBadge: 'Open Dated',
         tagEn: 'Complimentary',
         tagAr: 'دعوة خاصة',
         bookingCode: 'INV-GP-2026-109',
@@ -492,13 +555,14 @@
         titleAr: 'تذكرة دخول الروّاد: دعوة خاصة',
         descEn: 'Open dated Pioneer Pass – Does NOT include 50AED at Retail Shop – Management gift to Partners & Special Guests',
         descAr: 'دعوة خاصة – لا تشمل رصيداً للتسوق',
-        vibrant: '#7c3aed',
-        cardBg: '#f3e8ff',
-        border: '#d8b4fe',
-        frameGrad: 'linear-gradient(135deg, #5b21b6 0%, #8b5cf6 55%, #c084fc 100%)',
+        vibrant: '#7b4fa3',
+        cardBg: '#b894d8',
+        border: '#a47dc8',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #c3a1e0 0%, #b894d8 100%)',
         creditEn: 'COMPLIMENTARY PIONEER INVITATION • PRIORITY',
         creditAr: 'دعوة خاصة – لا تشمل رصيداً للتسوق',
-        shortBadge: 'PARTNER GIFT',
+        shortBadge: 'Priority Queue',
         tagEn: 'Partner Gift',
         tagAr: 'هدية للشركاء',
         bookingCode: 'INV-PP-2026-214',
@@ -529,13 +593,14 @@
         titleAr: 'تذكرة كبار الشخصيات',
         descEn: 'VIP Pass: allows guest to come any date and any time (Use case: MJ, KB, MJ guests etc.)',
         descAr: 'الدخول في أي وقت وتاريخ',
-        vibrant: '#b45309',
-        cardBg: '#fef9c3',
-        border: '#fde047',
-        frameGrad: 'linear-gradient(135deg, #92400e 0%, #d97706 55%, #fbbf24 100%)',
+        vibrant: '#9c7d14',
+        cardBg: '#ebd278',
+        border: '#dfc361',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #f0da89 0%, #ebd278 100%)',
         creditEn: 'VIP ALL ACCESS • ANYTIME OPEN ENTRY',
         creditAr: 'كبار الشخصيات – دخول مفتوح',
-        shortBadge: 'VIP ALL ACCESS',
+        shortBadge: 'Anytime Open Access',
         tagEn: 'Anytime VIP',
         tagAr: 'دخول مفتوح',
         bookingCode: 'MOTF-VIP-00918',
@@ -566,13 +631,14 @@
         titleAr: 'تذكرة الدخول العام: المستكشف',
         descEn: 'Normal Entry ticket – Does NOT include 10AED at Retail Shop (Children under 4, POD, Caregivers, redeemed invitation)',
         descAr: 'تذكرة المستكشف – لا تشمل رصيداً للتسوق',
-        vibrant: '#e11d48',
-        cardBg: '#ffe4e6',
-        border: '#fda4af',
-        frameGrad: 'linear-gradient(135deg, #be123c 0%, #f43f5e 55%, #fb923c 100%)',
+        vibrant: '#c45b43',
+        cardBg: '#f6a894',
+        border: '#ea937c',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #f8b4a3 0%, #f6a894 100%)',
         creditEn: 'EXPLORER PASS • OPEN DATED',
         creditAr: 'تذكرة المستكشف – لا تشمل رصيداً للتسوق',
-        shortBadge: 'EXPLORER PASS',
+        shortBadge: 'Open Dated',
         tagEn: 'Explorer Entry',
         tagAr: 'تذكرة المستكشف',
         bookingCode: 'MOTF-GPE-55210',
@@ -603,13 +669,14 @@
         titleAr: 'تذكرة دخول الروّاد: المستكشف',
         descEn: 'Pioneer Pass Entry Ticket – Does NOT include 50AED at Retail Shop (Redeemed from Pioneer Pass Invitation)',
         descAr: 'تذكرة المستكشف – أولوية الدخول',
-        vibrant: '#059669',
-        cardBg: '#d1fae5',
-        border: '#6ee7b7',
-        frameGrad: 'linear-gradient(135deg, #047857 0%, #10b981 55%, #34d399 100%)',
+        vibrant: '#3a8c58',
+        cardBg: '#99d5ac',
+        border: '#7ec495',
+        headerText: '#0f172a',
+        frameGrad: 'linear-gradient(180deg, #a7ddb8 0%, #99d5ac 100%)',
         creditEn: 'PIONEER EXPLORER PASS • PRIORITY',
         creditAr: 'تذكرة المستكشف – أولوية الدخول',
-        shortBadge: 'PRIORITY EXPLORER',
+        shortBadge: 'Priority Queue',
         tagEn: 'Priority Explorer',
         tagAr: 'دخول أولوية',
         bookingCode: 'MOTF-PPE-66341',
@@ -691,237 +758,47 @@
     }
 
     /**
-     * Renders the category hero image with centered focus and graceful fallback
-     * to the inline coded SVG artwork if the image fails to load.
+     * Crisp inline barcode SVG matching the perforated ticket bottom strip
      */
-    function getVoucherThemeSVG(id) {
-      switch (id) {
-        case '01':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g01" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1e40af"/>
-                  <stop offset="55%" stop-color="#3b82f6"/>
-                  <stop offset="100%" stop-color="#dbeafe"/>
-                </linearGradient>
-                <radialGradient id="s01" cx="50%" cy="15%" r="55%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                  <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g01)"/>
-              <rect width="400" height="180" fill="url(#s01)"/>
-              <path d="M0 180 L170 55 L230 55 L400 180 Z" fill="#eff6ff" opacity="0.35"/>
-              <path d="M30 180 Q200 -20 370 180" fill="none" stroke="#e2e8f0" stroke-width="5" opacity="0.85"/>
-              <path d="M85 180 Q200 10 315 180" fill="none" stroke="#f8fafc" stroke-width="4" opacity="0.85"/>
-              <path d="M135 180 Q200 45 265 180" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.9"/>
-              <path d="M168 180 Q200 80 232 180" fill="none" stroke="#bfdbfe" stroke-width="2" opacity="0.8"/>
-              <line x1="200" y1="0" x2="200" y2="180" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
-            </svg>`;
-        case '02':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g02" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#92400e"/>
-                  <stop offset="45%" stop-color="#f59e0b"/>
-                  <stop offset="100%" stop-color="#fef3c7"/>
-                </linearGradient>
-                <radialGradient id="s02" cx="50%" cy="38%" r="45%">
-                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
-                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g02)"/>
-              <circle cx="200" cy="70" r="78" fill="url(#s02)"/>
-              <path d="M0 142 Q90 124 200 138 T400 132 L400 180 L0 180 Z" fill="#fef3c7" opacity="0.65"/>
-              <path d="M0 155 Q120 135 240 152 T400 146 L400 180 L0 180 Z" fill="#ffffff" opacity="0.75"/>
-              <path fill="#b45309" fill-rule="evenodd" d="M200 44 C252 44 282 58 282 76 C282 94 252 108 200 108 C148 108 118 94 118 76 C118 58 148 44 200 44 Z M212 61 C238 61 255 68 255 76.5 C255 85 238 92 212 92 C186 92 169 85 169 76.5 C169 68 186 61 212 61 Z" opacity="0.9"/>
-              <ellipse cx="200" cy="76" rx="82" ry="32" fill="none" stroke="#fde68a" stroke-width="2" opacity="0.8"/>
-            </svg>`;
-        case '03':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g03" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#042f2e"/>
-                  <stop offset="50%" stop-color="#0d9488"/>
-                  <stop offset="100%" stop-color="#22d3ee"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g03)"/>
-              <ellipse cx="200" cy="90" rx="145" ry="52" transform="rotate(-14 200 90)" fill="none" stroke="#99f6e4" stroke-width="1.5" opacity="0.5"/>
-              <ellipse cx="200" cy="90" rx="110" ry="36" transform="rotate(10 200 90)" fill="none" stroke="#5eead4" stroke-width="2" opacity="0.6"/>
-              <path d="M90 102 C125 60, 215 48, 285 84 C305 94, 322 72, 338 66 C330 88, 334 102, 344 114 C320 112, 304 102, 285 104 C225 128, 130 124, 90 102 Z" fill="#ccfbf1" opacity="0.88"/>
-              <circle cx="145" cy="92" r="2.5" fill="#0f766e"/>
-            </svg>`;
-        case '04':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="g04" cx="50%" cy="50%" r="60%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="28%" stop-color="#38bdf8"/>
-                  <stop offset="68%" stop-color="#0369a1"/>
-                  <stop offset="100%" stop-color="#082f49"/>
-                </radialGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g04)"/>
-              <ellipse cx="200" cy="90" rx="140" ry="62" fill="none" stroke="#bae6fd" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.6"/>
-              <ellipse cx="200" cy="90" rx="102" ry="45" fill="none" stroke="#e0f2fe" stroke-width="2" opacity="0.75"/>
-              <ellipse cx="200" cy="90" rx="64" ry="28" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.85"/>
-              <circle cx="200" cy="90" r="16" fill="#ffffff" opacity="0.95"/>
-            </svg>`;
-        case '05':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g05" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#7c2d12"/>
-                  <stop offset="50%" stop-color="#ea580c"/>
-                  <stop offset="100%" stop-color="#fed7aa"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g05)"/>
-              <rect x="75" y="18" width="250" height="162" rx="125" fill="none" stroke="#ffedd5" stroke-width="6" opacity="0.55"/>
-              <rect x="112" y="42" width="176" height="138" rx="88" fill="none" stroke="#fed7aa" stroke-width="5" opacity="0.75"/>
-              <rect x="148" y="68" width="104" height="112" rx="52" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.9"/>
-              <rect x="176" y="96" width="48" height="84" rx="24" fill="#fff7ed" opacity="0.55"/>
-            </svg>`;
-        case '06':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g06" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#312e81"/>
-                  <stop offset="55%" stop-color="#6366f1"/>
-                  <stop offset="100%" stop-color="#e0e7ff"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g06)"/>
-              <path d="M0 150 Q100 120 200 142 T400 138 L400 180 L0 180 Z" fill="#eef2ff" opacity="0.55"/>
-              <path d="M200 92 C160 40, 105 32, 118 82 C126 108, 170 105, 200 92 Z" fill="#c7d2fe" opacity="0.9"/>
-              <path d="M200 92 C240 40, 295 32, 282 82 C274 108, 230 105, 200 92 Z" fill="#e0e7ff" opacity="0.9"/>
-              <line x1="200" y1="74" x2="200" y2="112" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>`;
-        case '07':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g07" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2e1065"/>
-                  <stop offset="50%" stop-color="#7c3aed"/>
-                  <stop offset="100%" stop-color="#d8b4fe"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g07)"/>
-              <ellipse cx="200" cy="90" rx="135" ry="38" transform="rotate(-18 200 90)" fill="none" stroke="#f3e8ff" stroke-width="4" opacity="0.85"/>
-              <ellipse cx="200" cy="90" rx="115" ry="34" transform="rotate(22 200 90)" fill="none" stroke="#e9d5ff" stroke-width="3" opacity="0.8"/>
-              <circle cx="200" cy="90" r="22" fill="#f3e8ff" opacity="0.9"/>
-            </svg>`;
-        case '08':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="g08" cx="50%" cy="22%" r="72%">
-                  <stop offset="0%" stop-color="#fef9c3"/>
-                  <stop offset="45%" stop-color="#d97706"/>
-                  <stop offset="100%" stop-color="#451a03"/>
-                </radialGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g08)"/>
-              <ellipse cx="200" cy="24" rx="190" ry="120" fill="none" stroke="#fde68a" stroke-width="3" opacity="0.6"/>
-              <ellipse cx="200" cy="24" rx="140" ry="90" fill="none" stroke="#fef08a" stroke-width="2.5" opacity="0.75"/>
-              <ellipse cx="200" cy="24" rx="88" ry="56" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
-              <circle cx="200" cy="24" r="14" fill="#fffbeb" opacity="0.95"/>
-            </svg>`;
-        case '09':
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g09" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#9f1239"/>
-                  <stop offset="48%" stop-color="#fb7185"/>
-                  <stop offset="100%" stop-color="#ffe4e6"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g09)"/>
-              <circle cx="285" cy="58" r="34" fill="#fff1f2" opacity="0.85"/>
-              <path d="M0 132 Q115 78 240 128 T400 112 L400 180 L0 180 Z" fill="#e11d48" opacity="0.55"/>
-              <path d="M0 148 Q160 105 310 152 T400 138 L400 180 L0 180 Z" fill="#9f1239" opacity="0.72"/>
-            </svg>`;
-        default:
-          return `
-            <svg viewBox="0 0 400 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g10" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#064e3b"/>
-                  <stop offset="52%" stop-color="#10b981"/>
-                  <stop offset="100%" stop-color="#d1fae5"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g10)"/>
-              <path d="M40 180 Q200 -10 360 180" fill="none" stroke="#ecfdf5" stroke-width="3" opacity="0.7"/>
-              <path d="M100 180 Q200 25 300 180" fill="none" stroke="#a7f3d0" stroke-width="2" opacity="0.75"/>
-              <path d="M0 150 Q95 92 200 142 T400 120 L400 180 L0 180 Z" fill="#047857" opacity="0.75"/>
-              <ellipse cx="120" cy="118" rx="22" ry="34" fill="#6ee7b7" opacity="0.75"/>
-              <ellipse cx="280" cy="108" rx="24" ry="38" fill="#34d399" opacity="0.7"/>
-            </svg>`;
+    function getBarcodeSVG(seedStr, width = 220, height = 38) {
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+        hash |= 0;
       }
-    }
-
-    function getEmailMiniSvg(cat) {
+      const bars = [];
+      let x = 0;
+      const totalWidth = 200;
+      while (x < totalWidth) {
+        const w = (Math.abs(Math.sin(hash + x * 1.7)) > 0.65) ? 3.5 : ((Math.abs(Math.cos(hash + x * 2.3)) > 0.5) ? 2 : 1.2);
+        const gap = (Math.abs(Math.sin(hash + x * 3.1)) > 0.55) ? 2.5 : 1.4;
+        bars.push(`<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="${height}" fill="#0f172a"/>`);
+        x += w + gap;
+      }
       return `
-        <div class="w-full h-24 rounded-md bg-white border shadow-inner p-1.5 flex flex-col justify-between overflow-hidden" style="border-color:${cat.vibrant};">
-          <div class="flex items-center justify-between border-b border-dashed pb-1" style="border-color:${cat.vibrant};">
-            <span class="text-[5.5px] font-extrabold leading-none tracking-tight" style="color:${cat.vibrant};">YOUR PASS TO<br/>THE FUTURE</span>
-            <span class="text-[5.5px] font-bold arabic-text leading-none" style="color:${cat.vibrant};">تذكرتك إلى<br/>المستقبل</span>
-          </div>
-          <div class="grid grid-cols-3 border text-[4px] text-slate-700 my-1 flex-1" style="border-color:${cat.vibrant};">
-            <div class="border-r border-b px-1 flex items-center justify-end font-bold" style="border-color:${cat.vibrant};">CODE</div>
-            <div class="col-span-2 border-b px-1 flex items-center font-mono truncate" style="border-color:${cat.vibrant};">${cat.bookingCode}</div>
-            <div class="border-r px-1 flex items-center justify-center" style="border-color:${cat.vibrant};">${getMotfLogoSVG(cat.vibrant, 18)}</div>
-            <div class="col-span-2 flex items-center justify-center p-0.5">${getQrSvg(cat.bookingCode, cat.vibrant, 20)}</div>
-          </div>
-          <div class="flex items-center justify-between">
-            <span class="text-[4px] text-slate-400">Terms apply</span>
-            <span class="text-[4px] text-slate-400 arabic-text">تطبق الشروط</span>
-          </div>
-        </div>
-      `;
-    }
-
-    function getVoucherHeroMarkup(cat) {
-      return `
-        <div class="relative w-full h-full">
-          <!-- Coded SVG artwork fallback (always visible if .jpeg is missing) -->
-          <div class="absolute inset-0 w-full h-full">${getVoucherThemeSVG(cat.id)}</div>
-          <!-- Category hero image (displays when uploaded alongside index.html on GitHub) -->
-          <img
-            src="${encodeURI(cat.heroImg)}"
-            alt="${cat.titleEn} hero artwork"
-            class="relative z-10 w-full h-full object-cover object-center transition-opacity duration-300"
-            loading="lazy"
-            onerror="this.style.display='none';"
-          />
-        </div>
+        <svg width="${width}" height="${height}" viewBox="0 0 ${totalWidth} ${height}" class="max-w-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Barcode">
+          ${bars.join('')}
+        </svg>
       `;
     }
 
     function getVoucherMiniSvg(cat) {
       return `
-        <div class="w-full h-24 rounded-md bg-white border border-slate-300/80 shadow-inner p-1.5 flex flex-col justify-between overflow-hidden">
-          <div class="w-full h-11 rounded-sm overflow-hidden relative bg-slate-100">
+        <div class="w-full h-24 rounded-md bg-white shadow-sm flex flex-col justify-between overflow-hidden" style="--card-bg: ${cat.cardBg};">
+          <div class="w-full h-10 overflow-hidden relative bg-slate-100 rounded-t-md">
             ${getVoucherHeroMarkup(cat)}
-            <div class="absolute bottom-0.5 right-0.5 z-20">${getMotfLogoSVG('#ffffff', 22)}</div>
           </div>
-          <div class="flex items-center justify-between gap-1 px-0.5 mt-1">
+          <div class="flex items-center justify-between gap-1 px-1.5 pt-1">
             <div class="min-w-0">
-              <div class="text-[5.5px] font-extrabold text-slate-800 truncate">${cat.titleEn}</div>
-              <div class="text-[4.5px] font-bold truncate" style="color:${cat.vibrant}">${cat.shortBadge}</div>
+              <div class="text-[5.5px] font-extrabold text-slate-900 truncate">${cat.titleEn}</div>
+              <div class="text-[5px] font-bold truncate arabic-text text-slate-700">${cat.shortBadge}</div>
             </div>
-            <div class="shrink-0">${getQrSvg('VCH-' + cat.bookingCode, cat.vibrant, 22)}</div>
+            <div class="shrink-0">${getQrSvg('VCH-' + cat.bookingCode, '#0f172a', 20)}</div>
+          </div>
+          <div class="voucher-perforation-mini"><div class="tear-line"></div></div>
+          <div class="flex flex-col items-center justify-center pb-1 px-2">
+            ${getBarcodeSVG(cat.bookingCode, 68, 9)}
+            <span class="text-[3.8px] font-bold tracking-wider uppercase text-slate-700 mt-0.5">VOUCHER FORM</span>
           </div>
         </div>
       `;
@@ -934,17 +811,17 @@
       gridEl.innerHTML = items.map(cat => `
         <article class="category-card rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border-2" style="background-color: ${cat.cardBg}; border-color: ${cat.border};">
           <!-- Card Header Strip -->
-          <div class="px-3.5 pt-3.5 pb-3 text-center text-white" style="background: ${cat.frameGrad};">
+          <div class="px-3.5 pt-3.5 pb-2.5 text-center text-slate-900" style="background: ${cat.frameGrad};">
             <div class="text-[11px] font-extrabold tracking-wide leading-snug">
               ${cat.id}. ${cat.titleEn}
             </div>
             <div class="arabic-text text-sm font-bold mt-0.5 leading-snug">
               ${cat.titleAr}
             </div>
-            <p class="mt-1.5 text-[10.5px] font-medium text-white/95 leading-snug">
+            <p class="mt-1.5 text-[10.5px] font-medium text-slate-900/90 leading-snug">
               ${cat.descEn}
             </p>
-            <p class="arabic-text text-[10.5px] font-semibold text-white/95 mt-0.5 leading-snug">
+            <p class="arabic-text text-[10.5px] font-semibold text-slate-900/90 mt-0.5 leading-snug">
               ${cat.descAr}
             </p>
           </div>
@@ -953,16 +830,16 @@
           <div class="p-3 flex-1 flex flex-col justify-between">
             <div class="grid grid-cols-2 gap-2.5">
               <div class="flex flex-col">
-                <span class="text-[9.5px] font-extrabold tracking-wider uppercase text-center text-slate-700 mb-1.5">EMAIL FORM</span>
+                <span class="text-[9.5px] font-extrabold tracking-wider uppercase text-center text-slate-800 mb-1.5">EMAIL FORM</span>
                 <button type="button" onclick="openModal('${cat.id}', 'email')" class="group text-left focus:outline-none">
                   ${getEmailMiniSvg(cat)}
-                  <span class="mt-1.5 block w-full text-center py-1.5 px-1 rounded-lg text-[10px] font-bold bg-white border transition-colors" style="color:${cat.vibrant}; border-color:${cat.border};">
+                  <span class="mt-1.5 block w-full text-center py-1.5 px-1 rounded-lg text-[10px] font-bold bg-white/95 border transition-colors text-slate-900" style="border-color:${cat.border};">
                     Open Email Form
                   </span>
                 </button>
               </div>
               <div class="flex flex-col">
-                <span class="text-[9.5px] font-extrabold tracking-wider uppercase text-center text-slate-700 mb-1.5">VOUCHER FORM</span>
+                <span class="text-[9.5px] font-extrabold tracking-wider uppercase text-center text-slate-800 mb-1.5">VOUCHER FORM</span>
                 <button type="button" onclick="openModal('${cat.id}', 'voucher')" class="group text-left focus:outline-none">
                   ${getVoucherMiniSvg(cat)}
                   <span class="mt-1.5 block w-full text-center py-1.5 px-1 rounded-lg text-[10px] font-bold text-white transition-colors" style="background-color:${cat.vibrant};">
@@ -973,15 +850,15 @@
             </div>
 
             <!-- Anchored Terms & Conditions Summary Strip -->
-            <div class="mt-3 pt-2.5 border-t border-slate-900/10">
+            <div class="mt-3 pt-2.5 border-t border-slate-900/15">
               <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-600">Terms Apply</span>
-                <span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase bg-white/80" style="color:${cat.vibrant};">
+                <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-700">Terms Apply</span>
+                <span class="px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase bg-white/80 text-slate-900">
                   ${cat.tagEn}
                 </span>
               </div>
-              <p class="text-[9.5px] text-slate-700 leading-snug">${cat.termsSummaryEn}</p>
-              <p class="arabic-text text-[9.5px] text-slate-700/95 leading-snug mt-0.5">${cat.termsSummaryAr}</p>
+              <p class="text-[9.5px] text-slate-800 leading-snug">${cat.termsSummaryEn}</p>
+              <p class="arabic-text text-[9.5px] text-slate-800/95 leading-snug mt-0.5">${cat.termsSummaryAr}</p>
             </div>
           </div>
         </article>
@@ -1112,61 +989,54 @@
 
     function buildVoucherFormHtml(cat) {
       return `
-        <div class="p-5 sm:p-8" style="background-color: ${cat.cardBg};">
-          <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border-2" style="border-color: ${cat.border};">
-            <!-- Prominent GitHub-Ready Hero Artwork with Graceful SVG Fallback -->
+        <div class="p-6 sm:p-10" style="background-color: ${cat.cardBg}; --card-bg: ${cat.cardBg};">
+          <div class="text-center text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-900 mb-3">
+            VOUCHER FORM
+          </div>
+          <!-- Perforated Ticket Shape matching reference -->
+          <div class="max-w-md mx-auto bg-white rounded-[28px] shadow-xl overflow-hidden">
+            <!-- Top Rounded Hero Image -->
             <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-slate-100">
               ${getVoucherHeroMarkup(cat)}
-              <div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-900/75 via-slate-900/15 to-transparent pointer-events-none"></div>
-              <div class="absolute top-4 right-4 z-20 bg-white/95 rounded-lg px-2 py-1 shadow">
-                ${getMotfLogoSVG(cat.vibrant, 68)}
-              </div>
-              <div class="absolute bottom-4 left-5 right-5 z-20 text-white flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">${cat.titleEn}</h3>
-                  <div class="arabic-text text-xl font-bold mt-0.5">${cat.titleAr}</div>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-white" style="color:${cat.vibrant};">
+            </div>
+
+            <!-- Middle Title + Credit + Crisp Black QR Code -->
+            <div class="px-6 sm:px-7 pt-6 pb-3 flex items-center justify-between gap-4">
+              <div class="min-w-0 space-y-2">
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight uppercase">
+                  ${cat.titleEn}
+                </h3>
+                <div class="arabic-text text-lg sm:text-xl font-bold text-slate-800">
                   ${cat.shortBadge}
-                </span>
+                </div>
+              </div>
+              <div class="shrink-0">
+                ${getQrSvg('VOUCHER-' + cat.bookingCode, '#0f172a', 118)}
               </div>
             </div>
 
-            <!-- Voucher Details & Generous QR Code -->
-            <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center border-b border-dashed" style="border-color:${cat.vibrant};">
-              <div class="sm:col-span-2 space-y-3">
-                <div class="grid grid-cols-2 gap-3 text-xs">
-                  <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
-                    <div class="text-[10px] font-bold uppercase text-slate-400">Reference Code</div>
-                    <div class="font-mono font-bold text-slate-900 mt-0.5">${cat.bookingCode}</div>
-                  </div>
-                  <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
-                    <div class="text-[10px] font-bold uppercase text-slate-400">Date / Validity</div>
-                    <div class="font-bold text-slate-900 mt-0.5">${cat.entryDate}</div>
-                  </div>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg p-3 border" style="background-color:${cat.cardBg}; border-color:${cat.border}; color:${cat.vibrant};">
-                  <div class="text-[11px] font-extrabold tracking-wide leading-tight">${cat.creditEn}</div>
-                  <div class="arabic-text text-xs font-bold leading-tight">${cat.creditAr}</div>
-                </div>
-              </div>
-              <div class="flex flex-col items-center justify-center p-4 rounded-xl bg-slate-50 border" style="border-color:${cat.border};">
-                ${getQrSvg('VOUCHER-' + cat.bookingCode, cat.vibrant, 138)}
-                <span class="mt-2 font-mono text-[11px] font-bold text-slate-700">${cat.bookingCode}</span>
-                <span class="text-[9.5px] font-extrabold uppercase tracking-widest mt-0.5" style="color:${cat.vibrant};">SCAN TO VERIFY</span>
-              </div>
+            <!-- Side Tear-Notch Perforated Divider -->
+            <div class="voucher-perforation">
+              <div class="tear-line"></div>
             </div>
 
-            <!-- Bilingual Terms & Conditions -->
-            <div class="p-6 bg-slate-50/70">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[10.5px] leading-relaxed text-slate-600">
-                <div class="space-y-1.5">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:${cat.vibrant};">Terms &amp; Conditions</div>
-                  ${cat.termsEn.map(p => `<p>${p}</p>`).join('')}
+            <!-- Bottom Bilingual Terms + Barcode + Label -->
+            <div class="px-6 sm:px-7 pt-2 pb-6">
+              <div class="grid grid-cols-1 gap-3 text-[10px] leading-relaxed text-slate-600">
+                <div class="arabic-text space-y-1">
+                  <div class="font-bold text-slate-800">الشروط والأحكام</div>
+                  ${cat.termsAr.slice(0, 2).map(p => `<p>${p}</p>`).join('')}
                 </div>
-                <div class="arabic-text space-y-1.5">
-                  <div class="text-[10px] font-extrabold mb-1" style="color:${cat.vibrant};">الشروط والأحكام</div>
-                  ${cat.termsAr.map(p => `<p>${p}</p>`).join('')}
+                <div class="space-y-1 pt-2 border-t border-slate-100">
+                  ${cat.termsEn.slice(0, 2).map(p => `<p>${p}</p>`).join('')}
+                </div>
+              </div>
+
+              <!-- Barcode & Label -->
+              <div class="mt-6 flex flex-col items-center justify-center">
+                ${getBarcodeSVG(cat.bookingCode, 260, 42)}
+                <div class="mt-2.5 text-sm font-bold tracking-widest uppercase text-slate-900">
+                  VOUCHER FORM
                 </div>
               </div>
             </div>
