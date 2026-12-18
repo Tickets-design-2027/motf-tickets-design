@@ -1066,6 +1066,63 @@
       return `
         <div class="p-6 sm:p-10" style="background-color: ${cat.cardBg}; --card-bg: ${cat.cardBg};">
           <div class="text-center text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-900 mb-3">
+            Voucher Form
+          </div>
+          <div class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <!-- Hero Artwork Panel -->
+            <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-slate-100">
+              ${getVoucherHeroMarkup(cat)}
+              <div class="pointer-events-none absolute top-3.5 right-3.5 z-30 bg-white/95 backdrop-blur rounded-lg px-2 py-1 shadow">
+                ${getMotfLogoSVG(cat.vibrant, 62)}
+              </div>
+            </div>
+
+            <!-- Middle Ticket Details + QR Code -->
+            <div class="px-6 pt-5 pb-4 flex items-center justify-between gap-4">
+              <div class="min-w-0 flex-1 space-y-2">
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                  ${cat.titleEn}
+                </h3>
+                <div class="arabic-text text-lg font-bold text-slate-800">
+                  ${cat.shortBadge}
+                </div>
+                <div class="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono">
+                    ${cat.bookingCode}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-white" style="background-color: ${cat.vibrant};">
+                    ${cat.entryDate}
+                  </span>
+                </div>
+              </div>
+              <div class="shrink-0 flex flex-col items-center">
+                ${getQrSvg('VCH-' + cat.bookingCode, '#0f172a', 112)}
+              </div>
+            </div>
+
+            <!-- Perforated Tear-Notch Divider -->
+            <div class="voucher-perforation"><div class="tear-line"></div></div>
+
+            <!-- Bottom Bilingual Terms + Barcode -->
+            <div class="px-6 pt-3 pb-6 flex flex-col items-center">
+              <div class="w-full grid grid-cols-1 gap-2.5 text-[9.5px] leading-relaxed text-slate-600 mb-5">
+                <div class="arabic-text space-y-1 text-right">
+                  ${cat.termsAr.map(p => `<p>${p}</p>`).join('')}
+                </div>
+                <div class="border-t border-slate-100 pt-2 space-y-1 text-left">
+                  ${cat.termsEn.map(p => `<p>${p}</p>`).join('')}
+                </div>
+              </div>
+              ${getBarcodeSVG(cat.bookingCode, 240, 42)}
+              <div class="mt-2.5 text-xs font-extrabold tracking-widest uppercase text-slate-900">
+                VOUCHER FORM
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function buildBothFormsHtml(cat) {
       return `
         <div class="p-4 sm:p-6" style="background-color: ${cat.cardBg}; --card-bg: ${cat.cardBg};">
