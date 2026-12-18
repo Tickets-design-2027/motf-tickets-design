@@ -284,7 +284,7 @@
 
   <!-- In-Page Pop-Up Modal -->
   <div id="modalBackdrop" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel relative w-full max-w-4xl my-auto">
+    <div id="modalPanel" class="modal-panel relative w-full max-w-4xl my-auto">
       <!-- Modal Top Action Bar -->
       <div class="no-print flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur rounded-t-2xl px-4 py-3 border-b border-slate-200 shadow-lg">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -664,7 +664,7 @@
       {
         id: '10',
         group: 'explorer',
-        heroImg: 'Gemini_Generated_Image_63a44403230a6ac7 (9).jpeg',
+        heroImg: 'Gemini_Generated_Image_ec58efb247572c6c.jpeg',
         titleEn: 'PIONEER PASS: EXPLORER',
         titleAr: 'تذكرة دخول الروّاد: المستكشف',
         descEn: 'Pioneer Pass Entry Ticket – Does NOT include 50AED at Retail Shop (Redeemed from Pioneer Pass Invitation)',
@@ -884,7 +884,7 @@
     function renderGrid(filter = 'all') {
       const items = filter === 'all' ? CATEGORIES : CATEGORIES.filter(c => c.group === filter);
       gridEl.innerHTML = items.map(cat => `
-        <article class="category-card rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border-2" style="background-color: ${cat.cardBg}; border-color: ${cat.border};">
+        <article onclick="openModal('${cat.id}', 'both')" class="category-card cursor-pointer rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between border-2" style="background-color: ${cat.cardBg}; border-color: ${cat.border};" title="Click to view Email & Voucher Forms side by side">
           <!-- Card Header Strip -->
           <div class="px-3.5 pt-3.5 pb-2.5 text-center text-slate-900" style="background: ${cat.frameGrad};">
             <div class="text-[11px] font-extrabold tracking-wide leading-snug">
@@ -906,7 +906,7 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div class="flex flex-col">
                 <span class="text-[9.5px] font-extrabold tracking-wider uppercase text-center text-slate-800 mb-1.5">EMAIL FORM</span>
-                <button type="button" onclick="openModal('${cat.id}', 'email')" class="group text-left focus:outline-none">
+                <button type="button" onclick="event.stopPropagation(); openModal('${cat.id}', 'email')" class="group text-left focus:outline-none">
                   ${getEmailMiniSvg(cat)}
                   <span class="mt-1.5 block w-full text-center py-1.5 px-1 rounded-lg text-[10px] font-bold bg-white/95 border transition-colors text-slate-900" style="border-color:${cat.border};">
                     Open Email Form
@@ -915,7 +915,7 @@
               </div>
               <div class="flex flex-col">
                 <span class="text-[9.5px] font-extrabold tracking-wider uppercase text-center text-slate-800 mb-1.5">VOUCHER FORM</span>
-                <button type="button" onclick="openModal('${cat.id}', 'voucher')" class="group text-left focus:outline-none">
+                <button type="button" onclick="event.stopPropagation(); openModal('${cat.id}', 'voucher')" class="group text-left focus:outline-none">
                   ${getVoucherMiniSvg(cat)}
                   <span class="mt-1.5 block w-full text-center py-1.5 px-1 rounded-lg text-[10px] font-bold text-white transition-colors" style="background-color:${cat.vibrant};">
                     Open Voucher Form
@@ -952,6 +952,7 @@
 
     // Modal Controls
     const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalPanel = document.getElementById('modalPanel');
     const modalBadge = document.getElementById('modalBadge');
     const modalTitle = document.getElementById('modalTitle');
     const printableArea = document.getElementById('printableArea');
@@ -960,8 +961,7 @@
     const printModalBtn = document.getElementById('printModalBtn');
 
     let activeCatId = null;
-    let activeFormType = 'email';
-
+    let activeFormType = 'both';
     function buildEmailFormHtml(cat) {
       return `
         <div class="p-5 sm:p-8 lg:p-10" style="background: ${cat.frameGrad}; --accent: ${cat.vibrant};">
@@ -1066,53 +1066,38 @@
       return `
         <div class="p-6 sm:p-10" style="background-color: ${cat.cardBg}; --card-bg: ${cat.cardBg};">
           <div class="text-center text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-900 mb-3">
-            VOUCHER FORM
+    function buildBothFormsHtml(cat) {
+      return `
+        <div class="p-4 sm:p-6" style="background-color: ${cat.cardBg}; --card-bg: ${cat.cardBg};">
+          <div class="text-center mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-[11px] font-bold text-slate-800 shadow-sm">
+              Click either form below to open full details &amp; print view
+            </span>
           </div>
-          <!-- Perforated Ticket Shape matching reference -->
-          <div class="max-w-md mx-auto bg-white rounded-[28px] shadow-xl overflow-hidden">
-            <!-- Top Rounded Hero Image -->
-            <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-slate-100">
-              ${getVoucherHeroMarkup(cat)}
-            </div>
-
-            <!-- Middle Title + Credit + Crisp Black QR Code -->
-            <div class="px-6 sm:px-7 pt-6 pb-3 flex items-center justify-between gap-4">
-              <div class="min-w-0 space-y-2">
-                <h3 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight uppercase">
-                  ${cat.titleEn}
-                </h3>
-                <div class="arabic-text text-lg sm:text-xl font-bold text-slate-800">
-                  ${cat.shortBadge}
-                </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Left: Email Form (Clickable) -->
+            <div onclick="openModal('${cat.id}', 'email')" role="button" tabindex="0"
+              class="lg:col-span-7 group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-lg border-2 transition-all hover:scale-[1.01] hover:shadow-2xl flex flex-col"
+              style="border-color: ${cat.border};">
+              <div class="flex items-center justify-between px-4 py-2.5 text-white text-xs font-bold tracking-wider uppercase" style="background-color: ${cat.vibrant};">
+                <span>Email Form</span>
+                <span class="bg-white/20 px-2.5 py-0.5 rounded-full text-[10px]">Click for full view →</span>
               </div>
-              <div class="shrink-0">
-                ${getQrSvg('VOUCHER-' + cat.bookingCode, '#0f172a', 118)}
+              <div class="flex-1 overflow-hidden pointer-events-none">
+                ${buildEmailFormHtml(cat)}
               </div>
             </div>
 
-            <!-- Side Tear-Notch Perforated Divider -->
-            <div class="voucher-perforation">
-              <div class="tear-line"></div>
-            </div>
-
-            <!-- Bottom Bilingual Terms + Barcode + Label -->
-            <div class="px-6 sm:px-7 pt-2 pb-6">
-              <div class="grid grid-cols-1 gap-3 text-[10px] leading-relaxed text-slate-600">
-                <div class="arabic-text space-y-1">
-                  <div class="font-bold text-slate-800">الشروط والأحكام</div>
-                  ${cat.termsAr.slice(0, 2).map(p => `<p>${p}</p>`).join('')}
-                </div>
-                <div class="space-y-1 pt-2 border-t border-slate-100">
-                  ${cat.termsEn.slice(0, 2).map(p => `<p>${p}</p>`).join('')}
-                </div>
+            <!-- Right: Voucher Form (Clickable) -->
+            <div onclick="openModal('${cat.id}', 'voucher')" role="button" tabindex="0"
+              class="lg:col-span-5 group cursor-pointer rounded-2xl overflow-hidden bg-white shadow-lg border-2 transition-all hover:scale-[1.01] hover:shadow-2xl flex flex-col"
+              style="border-color: ${cat.border};">
+              <div class="flex items-center justify-between px-4 py-2.5 text-white text-xs font-bold tracking-wider uppercase" style="background-color: ${cat.vibrant};">
+                <span>Voucher Form</span>
+                <span class="bg-white/20 px-2.5 py-0.5 rounded-full text-[10px]">Click for full view →</span>
               </div>
-
-              <!-- Barcode & Label -->
-              <div class="mt-6 flex flex-col items-center justify-center">
-                ${getBarcodeSVG(cat.bookingCode, 260, 42)}
-                <div class="mt-2.5 text-sm font-bold tracking-widest uppercase text-slate-900">
-                  VOUCHER FORM
-                </div>
+              <div class="flex-1 overflow-hidden pointer-events-none">
+                ${buildVoucherFormHtml(cat)}
               </div>
             </div>
           </div>
@@ -1126,15 +1111,26 @@
       activeCatId = catId;
       activeFormType = formType;
 
-      modalBadge.textContent = formType === 'email' ? `Email Form • #${cat.id}` : `Voucher Form • #${cat.id}`;
+      if (formType === 'both') {
+        modalPanel.classList.remove('max-w-4xl');
+        modalPanel.classList.add('max-w-[1400px]');
+        modalBadge.textContent = `Category #${cat.id} • Both Forms`;
+        switchFormBtn.textContent = 'View Email Only';
+        printableArea.innerHTML = buildBothFormsHtml(cat);
+      } else {
+        modalPanel.classList.remove('max-w-[1400px]');
+        modalPanel.classList.add('max-w-4xl');
+        modalBadge.textContent = formType === 'email' ? `Email Form • #${cat.id}` : `Voucher Form • #${cat.id}`;
+        switchFormBtn.textContent = '← View Both Forms';
+        printableArea.innerHTML = formType === 'email' ? buildEmailFormHtml(cat) : buildVoucherFormHtml(cat);
+      }
+
       modalBadge.style.backgroundColor = cat.vibrant;
       modalTitle.textContent = `${cat.titleEn} — ${cat.titleAr}`;
-      switchFormBtn.textContent = formType === 'email' ? 'View Voucher Form' : 'View Email Form';
       switchFormBtn.style.color = cat.vibrant;
       switchFormBtn.style.borderColor = cat.border;
       switchFormBtn.style.backgroundColor = cat.cardBg;
 
-      printableArea.innerHTML = formType === 'email' ? buildEmailFormHtml(cat) : buildVoucherFormHtml(cat);
       modalBackdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1146,7 +1142,11 @@
 
     switchFormBtn.addEventListener('click', () => {
       if (!activeCatId) return;
-      openModal(activeCatId, activeFormType === 'email' ? 'voucher' : 'email');
+      if (activeFormType === 'both') {
+        openModal(activeCatId, 'email');
+      } else {
+        openModal(activeCatId, 'both');
+      }
     });
     closeModalBtn.addEventListener('click', closeModal);
     printModalBtn.addEventListener('click', () => window.print());
